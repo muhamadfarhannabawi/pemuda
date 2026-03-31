@@ -1,0 +1,168 @@
+:root {
+    --maroon: #800000;
+    --gold: #c5a059;
+    --dark: #111111;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; color: #333; line-height: 1.6; }
+
+/* Header & Sidebar (Sesuai Referensi Sebelumnya) */
+header { background: linear-gradient(135deg, #800000 0%, #4d0000 100%); color: white; padding: 20px; position: sticky; top: 0; z-index: 1000; }
+.header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.logo i { font-size: 1.8rem; color: var(--gold); }
+.brand { display: block; font-weight: 700; letter-spacing: 2px; }
+
+nav { background: #111; max-height: 0; overflow: hidden; transition: 0.5s ease; }
+nav.open { max-height: 100vh; padding: 20px 0; }
+nav ul { list-style: none; padding: 0 20px; }
+.nav-link, .menu-label { color: #aaa; text-decoration: none; padding: 12px; display: block; }
+.nav-link.active { color: white; background: var(--maroon); border-radius: 8px; }
+.submenu { padding-left: 30px; border-left: 1px solid #333; margin-left: 20px; }
+
+/* Content Cards */
+main { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+.content-section { display: none; }
+.content-section.active { display: block; animation: fadeIn 0.6s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.glass-card, .hero-content { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid var(--maroon); }
+h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--maroon); margin-bottom: 20px; }
+h2 { margin-bottom: 20px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; }
+
+/* Stats & Grid */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 30px; }
+.stat-item strong { display: block; font-size: 1.4rem; color: var(--maroon); }
+
+/* Gallery */
+.gallery-wrapper { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.gallery-wrapper img { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; }
+
+/* Contact & Maps (NEW STYLE) */
+.contact-links { margin-bottom: 20px; }
+.contact-btn { display: block; text-align: center; padding: 15px; border-radius: 12px; text-decoration: none; font-weight: bold; color: white; }
+.ig { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
+
+.map-link-container { 
+    display: block; 
+    text-decoration: none; 
+    color: inherit; 
+    background: #fdfdfd; 
+    border: 2px solid #eee; 
+    border-radius: 15px; 
+    padding: 20px; 
+    transition: 0.3s;
+    cursor: pointer;
+}
+.map-link-container:hover { border-color: var(--maroon); background: #fffcfc; transform: translateY(-3px); }
+.map-info i { color: #d63031; font-size: 1.5rem; margin-bottom: 10px; }
+.map-info h3 { font-size: 1.1rem; color: #2d3436; margin-bottom: 5px; }
+.tap-hint { display: block; margin-top: 10px; font-weight: bold; color: var(--maroon); font-size: 0.85rem; }
+
+.office-schedule { margin-top: 20px; color: #888; font-style: italic; text-align: center; }
+
+footer { background: #111; color: white; text-align: center; padding: 40px 20px; margin-top: 40px; }
+/* Styling Galeri agar ukuran foto seragam dan rapi */
+.gallery-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery-wrapper img {
+    width: 100%;
+    height: 200px; /* Memaksa tinggi foto sama semua */
+    object-fit: cover; /* Foto tidak akan gepeng, tapi terpotong rapi */
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    filter: grayscale(20%); /* Memberikan kesan estetik klasik */
+    border: 1px solid #eee;
+}
+
+.gallery-wrapper img:hover {
+    transform: scale(1.03);
+    filter: grayscale(0%);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* List Pengabdian Masjid */
+.dedication-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.dedication-list li {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #2d3436;
+}
+
+.dedication-list li i {
+    color: #27ae60;
+    margin-top: 4px;
+}
+
+/* Background Highlight untuk Majelis */
+.special-dedication {
+    background: linear-gradient(to right, #f0f4f1, #ffffff);
+    border-left: 5px solid #27ae60;
+    padding: 30px;
+    margin: 35px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.dedication-text h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: #1e5e3a; 
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.premium-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+}
+
+.premium-table th {
+    background: var(--maroon);
+    color: white;
+    padding: 15px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.premium-table td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+}
+
+.premium-table tr:hover {
+    background: #fdfdfd;
+}
+
+.premium-table td i {
+    margin-right: 10px;
+    color: var(--maroon);
+    width: 20px;
+    text-align: center;
+}
+
+.office-note {
+    margin-top: 15px;
+    color: #888;
+    font-style: italic;
+}
+
