@@ -55,16 +55,4 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
         document.querySelector('.filter-btn.active').classList.remove('active');
         btn.classList.add('active');
 
-        // Filter Logic
-        const filter = btn.getAttribute('data-filter');
-        document.querySelectorAll('.gallery-item').forEach(item => {
-            if (filter === 'all' || item.getAttribute('data-category') === filter) {
-                item.style.display = 'block';
-                // Animasi muncul kembali
-                item.style.animation = 'fadeIn 0.5s forwards';
-            } else {
-                item.style.display = 'none';
-            }
-        });
-    });
-});
+        
