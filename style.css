@@ -1243,3 +1243,8 @@ h1, h2, h3 {
     font-size: 1.5rem;      /* Sesuaikan ukuran ikon agar proporsional dengan teks */
 }
 
+.f-logo span {
+    line-height: 1;         /* Menghilangkan extra space di atas/bawah teks */
+    font-weight: 700;
+    text-transform: uppercase; /*  terlihat lebih tegas dan simetris secara visual */
+}
