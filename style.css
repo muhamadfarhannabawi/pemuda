@@ -1248,3 +1248,54 @@ h1, h2, h3 {
     font-weight: 700;
     text-transform: uppercase; /*  terlihat lebih tegas dan simetris secara visual */
 }
+
+/* Pastikan ini ada di dalam @media (max-width: 768px) atau bagian responsif Anda */
+@media (max-width: 768px) {
+    .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr; /* Membuat 1 kolom saja di HP */
+        gap: 20px;                  /* Jarak antar kartu */
+        padding: 10px;
+    }
+
+    .stat-item {
+        display: flex;             /* Ubah orientasi menjadi horizontal untuk HP agar hemat ruang */
+        align-items: flex-start;
+        text-align: left;          /* Teks rata kiri agar lebih mudah dibaca */
+        background: rgba(255, 255, 255, 0.05); /* Background tipis agar terlihat seperti kartu */
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-icon {
+        margin-right: 15px;        /* Jarak ikon ke teks */
+        margin-bottom: 0;          /* Reset margin bawah */
+        font-size: 1.5rem;         /* Ukuran ikon sedikit lebih kecil */
+        min-width: 50px;           /* Ukuran tetap untuk area ikon */
+    }
+
+    .stat-data {
+        display: flex;
+        flex-direction: column;    /* Angka di atas, label di bawah */
+    }
+
+    .stat-data strong {
+        font-size: 1.8rem;         /* Ukuran angka (15+, 100%, dll) */
+        line-height: 1;
+    }
+
+    .stat-data span {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+    }
+
+    .stat-item p {
+        font-size: 0.85rem;        /* Ukuran deskripsi lebih kecil agar tidak penuh */
+        line-height: 1.5;
+        margin: 0;
+        opacity: 0.8;
+    }
+}
