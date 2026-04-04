@@ -1299,3 +1299,92 @@ h1, h2, h3 {
         opacity: 0.8;
     }
 }
+
+/* --- ENHANCED MOBILE STATS GRID --- */
+@media (max-width: 768px) {
+    .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 10px;
+    }
+
+    .stat-item {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column; /* Mengembalikan ke vertikal untuk estetika kartu modern */
+        align-items: flex-start;
+        text-align: left;
+        background: rgba(255, 255, 255, 0.95); /* Putih bersih agar kontras dengan teks */
+        padding: 30px;
+        border-radius: 24px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Efek Gradasi Halus di Background */
+    .stat-item::after {
+        content: '';
+        position: absolute;
+        top: 0; right: 0;
+        width: 100px;
+        height: 100px;
+        background: radial-gradient(circle at top right, rgba(128, 0, 0, 0.05), transparent);
+        pointer-events: none;
+    }
+
+    .stat-icon {
+        width: 55px;
+        height: 55px;
+        background: linear-gradient(135deg, var(--maroon), #4d0000);
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+        margin-right: 0; /* Reset margin dari versi sebelumnya */
+        box-shadow: 0 8px 20px rgba(128, 0, 0, 0.2);
+    }
+
+    .stat-data {
+        margin-bottom: 12px;
+    }
+
+    .stat-data strong {
+        font-size: 2.4rem; /* Angka sangat dominan */
+        color: #111;
+        font-family: 'Playfair Display', serif;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+
+    .stat-data span {
+        font-size: 0.85rem;
+        color: var(--maroon);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        display: block;
+    }
+
+    .stat-item p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: #666;
+        margin: 0;
+        opacity: 0.9;
+        font-weight: 400;
+    }
+
+    /* Feedback Interaktif saat Ditekan */
+    .stat-item:active {
+        transform: scale(0.96);
+        background: #fff;
+        border-color: var(--gold);
+        box-shadow: 0 5px 15px rgba(128, 0, 0, 0.1);
+    }
+}
