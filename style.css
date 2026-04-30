@@ -70,6 +70,120 @@ footer { background: #111; color: white; text-align: center; padding: 40px 20px;
     margin-top: 20px;
 }
 
+#navSidebar {
+    position: fixed;
+    z-index: 1001; /* Harus lebih tinggi dari z-index header */
+    /* ... sisa kode sidebar Anda ... */
+}
+header {
+    position: fixed;    /* Membuat header tetap di posisi atas layar */
+    top: 0;
+    left: 0;
+    width: 100%;        /* Memastikan header memenuhi lebar layar */
+    z-index: 1000;      /* Memastikan header berada di atas konten lain */
+    background-color: #ffffff; /* Tambahkan background agar tidak transparan saat menabrak konten */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Opsional: memberi bayangan agar terlihat terpisah dari konten */
+    padding: 10px 0;    /* Sesuaikan dengan desain Anda */
+}
+
+/* Karena header menjadi fixed, konten utama (main) akan tertutup di bagian atas. 
+   Tambahkan margin-top pada body atau main sesuai tinggi header Anda */
+body {
+    padding-top: 70px; /* Sesuaikan angka ini dengan tinggi header Anda */
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    /* Menggunakan Gradien Merah agar lebih elegan (tidak kaku) */
+    background: linear-gradient(135deg, #ce1212, #810000); 
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid #d4af37; /* Garis bawah emas sebagai pemanis */
+    padding: 10px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Merapikan susunan logo dan teks */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo i {
+    font-size: 1.6rem;
+    color: #f09433; /* Icon jadi putih agar kontras */
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.logo-text .brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    color: #ffffff; /* Teks Utama jadi putih */
+    text-transform: uppercase;
+}
+
+.logo-text small {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8); /* Teks bawah putih agak transparan */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Merapikan Tombol Menu (Garis Tiga) */
+.menu-toggle {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #ffffff; /* Garis tiga jadi putih */
+    cursor: pointer;
+    border-radius: 8px; /* Kotak sedikit tumpul */
+    background: rgba(255, 255, 255, 0.1); /* Background kotak tipis */
+    transition: all 0.3s ease;
+}
+
+.menu-toggle:hover {
+    background: #d4af37; /* Saat disentuh berubah jadi emas */
+    color: #ffffff;
+}
+
+/* Responsif untuk layar HP kecil */
+@media (max-width: 480px) {
+    .logo-text .brand {
+        font-size: 0.85rem;
+    }
+    .logo-text small {
+        font-size: 0.5rem;
+    }
+}
+
+main {
+    padding-top: 80px; 
+}
 .gallery-wrapper img {
     width: 100%;
     height: 200px; /* Memaksa tinggi foto sama semua */
